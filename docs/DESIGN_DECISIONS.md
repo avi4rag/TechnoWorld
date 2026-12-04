@@ -1,0 +1,5 @@
+# Techno World design
+A display showroom built around the pixels of an LED panel. The home hero pairs a large editorial headline with a live amber particle wave, rendered locally. Product collections lead directly into the complete catalogue. Real product photography appears on framed surfaces with captions.
+Warm paper and ink use #f7f7f2 and #191b18. Dark surfaces use #171916 and #f4f5ec. Signal orange identifies actions, with darker burnt orange for small text on light surfaces. Theme tokens live in src/theme.css. System preference controls first paint until a visitor chooses a theme.
+Space Grotesk pairs compact headings with legible catalogue labels. Spacing follows a four-pixel grid with fluid page gutters. The matrix animation stops for reduced motion and when offscreen.
+Navigation connects Home, Products, categories, product detail, LED Simulator, Company, How We Work, Videos, Testimonials, Quote, Contact, Privacy, Terms and 404. Product identity follows the original source ID. A persistent quote basket supports comparisons across categories. GST and location remain visible alongside the phone contact.

@@ -1,0 +1,381 @@
+{
+  "name": "Techno World",
+  "sourcePages": [
+    "https://www.technoworldpro.com/",
+    "https://www.technoworldpro.com/profile.html",
+    "https://www.technoworldpro.com/enquiry.html"
+  ],
+  "address": {
+    "contactText": "Ground Floor, 7588, Plot No. 4, Ram Nagar, Paharganj\nNew Delhi - 110055, Delhi, India",
+    "registeredAddress": "Ground Floor, 7588, Plot No. 4, Ram Nagar, Paharganj, New Delhi- 110055, Delhi, India",
+    "structuredData": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ground Floor, 7588, Plot No. 4, Ram Nagar, Paharganj",
+      "addressLocality": "",
+      "addressRegion": "New Delhi",
+      "postalCode": "110055",
+      "addressCountry": {
+        "@type": "Country",
+        "name": "IN"
+      }
+    }
+  },
+  "phone": "07942637520",
+  "structuredPhone": "+91-7942637520",
+  "email": null,
+  "emailNote": "Send Email is an enquiry action; no visible email address found.",
+  "gstNumber": "07AAWFT8019J1ZF",
+  "gstRegistrationDate": "24-01-2026",
+  "businessType": "Trader - Wholesaler/Distributor",
+  "employeeRange": "11 to 25 People",
+  "turnover": "0 - 40 L",
+  "legalStatus": "Partnership",
+  "responseRate": "87% Response rate",
+  "responseRateObservations": [
+    {
+      "sourcePage": "https://www.technoworldpro.com/",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/sitemap.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/our-products.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/electronic-display-board.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/sign-boards-signages.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/name-plates-boards.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/stainless-steel-letter.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/led-video-wall.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/display-screen.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/sign-letter.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/stainless-steel-nameplate.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/led-signs.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/led-moving-picture-displays.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/profile.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/testimonial.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/enquiry.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/led-sign-board.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/led-acrylic-letter.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/digital-standee.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/sign-boards.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/engraved-nameplates.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/touch-screen-kiosks.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/kiosk-systems.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/glow-sign-board.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/display-flange.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/neon-sign.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/cctv-smps.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/indoor-led-display-screen-for-showroom-advertising-video-wall.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/acrylic-glow-sign-board.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/dome-camera.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/aluminium-letter.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/p10-led-module.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/advanced-cctv-surveillance-system.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/cctv-surveillance-system.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/glow-acrylic-sign-board.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/high-definition-dvr.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/interactive-kiosks.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/biometric-access-control-system.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/video-door-phone-solutions.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/new-items.html",
+      "text": "87% Response rate"
+    },
+    {
+      "sourcePage": "https://www.technoworldpro.com/photos.html",
+      "text": "87% Response rate"
+    }
+  ],
+  "contactPerson": {
+    "name": "Aaryan Shrivastava",
+    "role": "Project Eng ( Sales & Marketing )",
+    "companyCEOLabel": "Company CEO",
+    "companyCEO": "Aaryan Shrivastava"
+  },
+  "mapCoordinates": {
+    "@type": "GeoCoordinates",
+    "latitude": "28.64644000",
+    "longitude": "77.21720000"
+  },
+  "mapLinks": [
+    {
+      "text": "Get Directions",
+      "url": "https://maps.google.com?q=28.64644000,77.21720000"
+    }
+  ],
+  "socialShareLinks": [
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','facebook','d0073']);recEvent('Bottom','facebook','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/sharer.php?u=https://www.technoworldpro.com/",
+      "onclick": null
+    },
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','linkedin','d0073']);recEvent('Bottom','linkedin','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/cws/share?url=https://www.technoworldpro.com/",
+      "onclick": null
+    },
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','twitter','d0073']);recEvent('Bottom','twitter','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://twitter.com/share?url=https://www.technoworldpro.com/",
+      "onclick": null
+    },
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','facebook','d0073']);recEvent('Bottom','facebook','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://www.facebook.com/sharer.php?u=https://www.technoworldpro.com/",
+      "onclick": null
+    },
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','linkedin','d0073']);recEvent('Bottom','linkedin','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://www.linkedin.com/cws/share?url=https://www.technoworldpro.com/",
+      "onclick": null
+    },
+    {
+      "text": "",
+      "href": null,
+      "onclick": "_gaq.push(['b._trackEvent','Bottom','twitter','d0073']);recEvent('Bottom','twitter','d0073');"
+    },
+    {
+      "text": "",
+      "href": "https://twitter.com/share?url=https://www.technoworldpro.com/",
+      "onclick": null
+    }
+  ],
+  "trustSeal": {
+    "text": "Trustseal Verified",
+    "verificationDetails": null,
+    "externalLinkChecked": false
+  },
+  "paymentProtected": {
+    "text": "Payment Protected",
+    "url": "https://buyer.indiamart.com/payment-protection",
+    "externalLinkChecked": false
+  },
+  "factsheet": [
+    {
+      "label": "Nature of Business",
+      "value": "Trader - Wholesaler/Distributor"
+    },
+    {
+      "label": "Additional Business",
+      "value": "Office / Sale Office"
+    },
+    {
+      "label": "Company CEO",
+      "value": "Aaryan Shrivastava"
+    },
+    {
+      "label": "Registered Address",
+      "value": "Ground Floor, 7588, Plot No. 4, Ram Nagar, Paharganj, New Delhi- 110055, Delhi, India"
+    },
+    {
+      "label": "Total Number of Employees",
+      "value": "11 to 25 People"
+    },
+    {
+      "label": "GST Registration Date",
+      "value": "24-01-2026"
+    },
+    {
+      "label": "Legal Status of Firm",
+      "value": "Partnership"
+    },
+    {
+      "label": "Annual Turnover",
+      "value": "0 - 40 L"
+    },
+    {
+      "label": "GST Partner Name",
+      "value": "Ragine Shrivastava, Aaryan Shrivastava"
+    },
+    {
+      "label": "Banker",
+      "value": "State Bank of India"
+    },
+    {
+      "label": "GST No.",
+      "value": "07AAWFT8019J1ZF"
+    },
+    {
+      "label": "UDYAM No.",
+      "value": "UDYAM-WB-08-0139665"
+    },
+    {
+      "label": "Payment Mode",
+      "value": "Cash Cheque Online"
+    },
+    {
+      "label": "Shipment Mode",
+      "value": "By Road"
+    }
+  ],
+  "structuredData": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Techno World",
+    "url": "https://www.technoworldpro.com/",
+    "image": "https://5.imimg.com/data5/SELLER/Logo/2026/5/604473022/QG/RU/ZR/266428665/image-2-90x90.jpeg",
+    "description": "Electronic Display Board, Sign Boards & Signages & Name Plates & Boards Trader - Wholesaler / Distributor offered by Techno World from New Delhi, Delhi, India",
+    "telephone": "+91-7942637520",
+    "priceRange": "₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Ground Floor, 7588, Plot No. 4, Ram Nagar, Paharganj",
+      "addressLocality": "",
+      "addressRegion": "New Delhi",
+      "postalCode": "110055",
+      "addressCountry": {
+        "@type": "Country",
+        "name": "IN"
+      }
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "28.64644000",
+      "longitude": "77.21720000"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.3",
+      "ratingCount": "7"
+    }
+  },
+  "establishmentClaim": "Established in the year of 2026",
+  "manufacturingClaim": "Manufacturers",
+  "publicEmailAbsent": true
+}

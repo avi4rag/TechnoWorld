@@ -1,0 +1,44 @@
+[
+  {
+    "name": "LED Video Wall",
+    "slug": "led-video-wall",
+    "imageId": "3422513e3d7eceb4",
+    "photoName": "Active Led Wall Indoor",
+    "count": 18
+  },
+  {
+    "name": "Sign Boards & Signages",
+    "slug": "sign-boards-signages",
+    "imageId": "77ce8e6ed00d9c94",
+    "photoName": "Premium Business Signage",
+    "count": 29
+  },
+  {
+    "name": "Display Screen",
+    "slug": "display-screen",
+    "imageId": "28d9a8a7460af588",
+    "photoName": "Reception Led Screen",
+    "count": 14
+  },
+  {
+    "name": "Stainless Steel Letter",
+    "slug": "stainless-steel-letter",
+    "imageId": "070c2519834054dd",
+    "photoName": "SS Backlit Letter",
+    "count": 19
+  },
+  {
+    "name": "Name Plates & Boards",
+    "slug": "name-plates-boards",
+    "imageId": "130aa78cb8a021d9",
+    "photoName": "Office Name Plate",
+    "count": 25
+  },
+  {
+    "name": "Electronic Display Board",
+    "slug": "electronic-display-board",
+    "imageId": "5a3f57e2d844f29f",
+    "photoName": "LED Running Display",
+    "count": 35
+  }
+]
