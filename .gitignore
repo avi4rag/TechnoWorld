@@ -1,3 +1,11 @@
-/node_modules
-/analysis
-/.qa-tools
+/node_modules/
+/analysis/
+/.qa-tools/
+/dist/
+.env
+.env.*
+!.env.example
+__pycache__/
+/docs/screenshots/
+/docs/lighthouse-*.json
+/docs/visual-review.jpg
