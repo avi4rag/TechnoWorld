@@ -22,7 +22,7 @@
   },
   "phone": "07942637520",
   "structuredPhone": "+91-7942637520",
-  "email": null,
+  "email": "technoworld8961@gmail.com",
   "emailNote": "Send Email is an enquiry action; no visible email address found.",
   "gstNumber": "07AAWFT8019J1ZF",
   "gstRegistrationDate": "24-01-2026",
@@ -377,5 +377,5 @@
   },
   "establishmentClaim": "Established in the year of 2026",
   "manufacturingClaim": "Manufacturers",
-  "publicEmailAbsent": true
+  "publicEmailAbsent": false
 }
