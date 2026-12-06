@@ -1,0 +1,486 @@
+{
+  "categories": [
+    {
+      "slug": "led-video-wall",
+      "productId": "active-led-video-wall",
+      "imageId": "ff8b296848a9f305",
+      "subject": "Sunset filling an indoor video wall",
+      "crop": "3:2. Preserve both edges and ceiling."
+    },
+    {
+      "slug": "led-sign-board",
+      "productId": "3d-brass-letter-backlit-sign-board",
+      "imageId": "48355ea61683668a",
+      "subject": "Raised letters with a clean white backlight",
+      "crop": "3:2. Keep all four letters."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "store-front-signs",
+      "imageId": "a125e09b5c5ce93d",
+      "subject": "White script lettering above an entrance",
+      "crop": "3:2 at 50% 35%."
+    },
+    {
+      "slug": "neon-sign",
+      "productId": "led-neon-signage",
+      "imageId": "b76f9f1662db5ea6",
+      "subject": "Pink neon lettering on a textured wall",
+      "crop": "3:2 at 50% 45%."
+    },
+    {
+      "slug": "stainless-steel-letter",
+      "productId": "ss-backlit-letter",
+      "imageId": "e04addbae4244f08",
+      "subject": "Metal letters casting a white halo",
+      "crop": "3:2."
+    },
+    {
+      "slug": "display-screen",
+      "productId": "reception-led-screen",
+      "imageId": "46cd10d1e5e1a3c6",
+      "subject": "Large rectangular screen in a reception space",
+      "crop": "3:2 at 50% 65%."
+    },
+    {
+      "slug": "name-plates-boards",
+      "productId": "ss-3d-name-board",
+      "imageId": "9a81d10d91400754",
+      "subject": "Metal emblem and lettering on a bronze wall",
+      "crop": "3:2."
+    },
+    {
+      "slug": "led-acrylic-letter",
+      "productId": "acrylic-led-letter",
+      "imageId": "f2dc15f8e550be39",
+      "subject": "Illuminated acrylic D with a reflective edge",
+      "crop": "3:2 at 50% 58%."
+    },
+    {
+      "slug": "electronic-display-board",
+      "productId": "rgb-outdoor-scrolling-led-display-panel",
+      "imageId": "5b84941de43b5a7c",
+      "subject": "Colour dot matrix welcome board",
+      "crop": "4:3. Contain at wider ratios."
+    },
+    {
+      "slug": "digital-standee",
+      "productId": "43-inch-outdoor-digital-standee-display",
+      "imageId": "3a6192af72ea77f6",
+      "subject": "Pair of freestanding menu and poster displays",
+      "crop": "4:3 at 50% 60%. Contain at wider ratios."
+    },
+    {
+      "slug": "glow-sign-board",
+      "productId": "3d-golden-stainless-steel-backlit-letters-glow-sign-board",
+      "imageId": "f858687962fedcfd",
+      "subject": "Two lines of amber backlit lettering",
+      "crop": "3:2."
+    },
+    {
+      "slug": "touch-screen-kiosks",
+      "productId": "32-inch-touch-screen-kiosk",
+      "imageId": "840d67d845b46773",
+      "subject": "Sloping silver pedestal kiosk",
+      "crop": "3:2 on white."
+    },
+    {
+      "slug": "sign-letter",
+      "productId": "metal-alphabet-letters",
+      "imageId": "5c7d0cf6583d2d7a",
+      "subject": "Black metal R with warm backlighting",
+      "crop": "3:2 at 50% 55%."
+    },
+    {
+      "slug": "led-signs",
+      "productId": "indoor-p2-5-active-led",
+      "imageId": "e139e959a175da75",
+      "subject": "A wall screen showing a lakeside jetty",
+      "crop": "3:2 at 50% 30%."
+    },
+    {
+      "slug": "engraved-nameplates",
+      "productId": "ss-ingraving-name-plate",
+      "imageId": "c5af104b6a27d24b",
+      "subject": "Etched metal plate with exposed corner fixings",
+      "crop": "5:3."
+    },
+    {
+      "slug": "led-moving-picture-displays",
+      "productId": "led-display-board-running-led-display-outdoor",
+      "imageId": "3fc11aa5afdaa358",
+      "subject": "RGB running display lit on a workbench",
+      "crop": "16:9. Contain at narrower ratios."
+    },
+    {
+      "slug": "stainless-steel-nameplate",
+      "productId": "lift-name-plate",
+      "imageId": "3d9bcddc8f7befe8",
+      "subject": "Black and silver lift nameplates",
+      "crop": "2:1."
+    },
+    {
+      "slug": "sign-boards",
+      "productId": "led-dance-floor",
+      "imageId": "e1d0606fe8bace0d",
+      "subject": "Blue and pink illuminated floor panels",
+      "crop": "16:9."
+    },
+    {
+      "slug": "kiosk-systems",
+      "productId": "65-inch-kiosk-tv",
+      "imageId": "2dd70fee9496d957",
+      "subject": "Upright white kiosk",
+      "crop": "Contain."
+    },
+    {
+      "slug": "display-flange",
+      "productId": "custom-acrylic-display-lollipop",
+      "imageId": "deb12f69c3574004",
+      "subject": "Circular projecting lightbox",
+      "crop": "Portrait or contain."
+    },
+    {
+      "slug": "cctv-smps",
+      "productId": "4-channel-smps",
+      "imageId": "d93057fbb97607b5",
+      "subject": "Power adapter with leads",
+      "crop": "Contain on white."
+    },
+    {
+      "slug": "indoor-led-display-screen-for-showroom-advertising-video-wall",
+      "productId": "indoor-hd-led-video-wall-display",
+      "imageId": "4de2487f748d09f8",
+      "subject": "An astronaut on an indoor screen",
+      "crop": "4:3."
+    },
+    {
+      "slug": "acrylic-glow-sign-board",
+      "productId": "acrylic-led-sign-board-3d-letter-glow-sign",
+      "imageId": "d0e91d4185d95868",
+      "subject": "Gold lit letters on a dark wall",
+      "crop": "4:3."
+    },
+    {
+      "slug": "dome-camera",
+      "productId": "2-mp-dome-camera-colour-with-mike",
+      "imageId": "195208a422c2b953",
+      "subject": "White dome security camera",
+      "crop": "Contain on white."
+    },
+    {
+      "slug": "aluminium-letter",
+      "productId": "aluminium-trimcap-letters",
+      "imageId": "f78351e610a89eed",
+      "subject": "Metal S with a white face",
+      "crop": "Contain on white."
+    },
+    {
+      "slug": "p10-led-module",
+      "productId": "p10-outdoor-led-module",
+      "imageId": "4074a9095e7704ba",
+      "subject": "Front and back of LED modules",
+      "crop": "Contain on white."
+    },
+    {
+      "slug": "advanced-cctv-surveillance-system",
+      "productId": "advanced-cctv-surveillance-system",
+      "imageId": "aecd056f9a25dd88",
+      "subject": "White outdoor security camera",
+      "crop": "3:2."
+    },
+    {
+      "slug": "cctv-surveillance-system",
+      "productId": "advanced-cctv-surveillance-system-4-cam-setup",
+      "imageId": "7a0204e01c59722b",
+      "subject": "Wall-mounted camera",
+      "crop": "3:2."
+    },
+    {
+      "slug": "glow-acrylic-sign-board",
+      "productId": "backlit-acrylic-led-letters-glow-sign-board-outdoor",
+      "imageId": "6dfd65fbbf39b69c",
+      "subject": "Gold illuminated lettering on a clear sign",
+      "crop": "4:3."
+    },
+    {
+      "slug": "high-definition-dvr",
+      "productId": "4-channel-dvr-xvr",
+      "imageId": "5a4fa1834f4c333a",
+      "subject": "Black digital video recorder",
+      "crop": "3:2."
+    },
+    {
+      "slug": "interactive-kiosks",
+      "productId": "touch-screen-kiosks",
+      "imageId": "3ed092ca7b3ee33e",
+      "subject": "Freestanding interactive kiosk",
+      "crop": "Contain."
+    },
+    {
+      "slug": "biometric-access-control-system",
+      "productId": "biometric-access-control-systems",
+      "imageId": "b16e8b7214a84843",
+      "subject": "Wall-mounted fingerprint reader",
+      "crop": "3:2."
+    },
+    {
+      "slug": "video-door-phone-solutions",
+      "productId": "video-door-phone-solutions",
+      "imageId": "50b71b40f1abb29d",
+      "subject": "Door video system sample views",
+      "crop": "Contain."
+    },
+    {
+      "slug": "new-items",
+      "productId": "room-number-plate-2859294901673",
+      "imageId": "0f91903ebf096013",
+      "subject": "Room number 201 in gold on black",
+      "crop": "3:2."
+    }
+  ],
+  "featured": [
+    {
+      "slug": "electronic-display-board",
+      "productId": "led-running-display",
+      "imageId": "5a3f57e2d844f29f",
+      "subject": "Colour scrolling sign",
+      "crop": "3:2 on white."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "reception-logo-signage",
+      "imageId": "13107a567a9d3016",
+      "subject": "Logo behind a reception desk",
+      "crop": "4:3 at 40% 40%."
+    },
+    {
+      "slug": "led-video-wall",
+      "productId": "p6-outdoor-active-led-video-wall-2859078697955",
+      "imageId": "3aa99d1205a3a6a6",
+      "subject": "Outdoor video billboard",
+      "crop": "Square, or 4:3."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "acrylic-office-sign-board",
+      "imageId": "9952bdf07d966db4",
+      "subject": "Clear acrylic panel on stand-offs",
+      "crop": "4:3."
+    },
+    {
+      "slug": "stainless-steel-letter",
+      "productId": "golden-stainless-steel-3d-letter",
+      "imageId": "237d7669ccfe328d",
+      "subject": "Backlighting and metal edges on a raised G",
+      "crop": "Square, max 5:4."
+    },
+    {
+      "slug": "led-sign-board",
+      "productId": "customized-led-sign-board",
+      "imageId": "863fa8749b772f0b",
+      "subject": "Custom script lettering with crown motif",
+      "crop": "16:9, or 3:2 at 25% 50%."
+    },
+    {
+      "slug": "display-screen",
+      "productId": "43-inch-advertising-screen",
+      "imageId": "f383dd1993882923",
+      "subject": "Display showing a butterfly",
+      "crop": "4:3."
+    },
+    {
+      "slug": "led-video-wall",
+      "productId": "indoor-advertising-led-display-screen",
+      "imageId": "127501ccc26ea531",
+      "subject": "Curved indoor screen with a city panorama",
+      "crop": "4:3."
+    }
+  ],
+  "materials": [
+    {
+      "slug": "led-acrylic-letter",
+      "productId": "ss-acrylic-3d-letter-with-led",
+      "imageId": "e60a96bea10aecf3",
+      "subject": "Acrylic lettering",
+      "crop": "Square detail of a warm lit letter A."
+    },
+    {
+      "slug": "sign-letter",
+      "productId": "steel-metal-letters",
+      "imageId": "3a65a33718c18553",
+      "subject": "Metal lettering",
+      "crop": "4:3 close-up of the depth of polished letters."
+    },
+    {
+      "slug": "stainless-steel-letter",
+      "productId": "3d-stainless-steel-letters-with-led",
+      "imageId": "0eb60c6040f274e5",
+      "subject": "Front lighting",
+      "crop": "4:3 detail of lit faces and reflective returns."
+    },
+    {
+      "slug": "stainless-steel-letter",
+      "productId": "stainless-steel-rose-gold-3d-letters",
+      "imageId": "06e37ecde13be1ba",
+      "subject": "Backlighting",
+      "crop": "Square upright A with concealed warm light."
+    },
+    {
+      "slug": "neon-sign",
+      "productId": "led-neon-signage",
+      "imageId": "a56ccc36369ec364",
+      "subject": "Neon lettering",
+      "crop": "3:2 detail with visible clear backing."
+    },
+    {
+      "slug": "led-video-wall",
+      "productId": "active-led-wall-indoor",
+      "imageId": "913d14c831259dee",
+      "subject": "Digital displays",
+      "crop": "16:9, angled screen in a room."
+    }
+  ],
+  "gallery": [
+    {
+      "slug": "sign-boards-signages",
+      "productId": "store-front-signs",
+      "imageId": "35150689de05160c",
+      "subject": "Jewellery shop sign at night",
+      "crop": "4:3. Keep the shop entrance and complete lettering."
+    },
+    {
+      "slug": "led-video-wall",
+      "productId": "active-led-video-wall",
+      "imageId": "43d0ff4818d8a2fa",
+      "subject": "City lights on an indoor video wall",
+      "crop": "4:3 or 16:9."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "restaurant-menu-sign-board",
+      "imageId": "b28829bb5af5c5f3",
+      "subject": "Digital menus over a counter",
+      "crop": "16:9."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "clip-on-board",
+      "imageId": "8bdcc9b8ca206e30",
+      "subject": "Wall-mounted poster displays",
+      "crop": "4:3."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "3d-acrylic-sign-board",
+      "imageId": "1e3043b524e2cffc",
+      "subject": "Lit letters on a ribbed storefront",
+      "crop": "2:1 at 30% 50%."
+    },
+    {
+      "slug": "neon-sign",
+      "productId": "led-neon-signage",
+      "imageId": "017155cdf9c167b6",
+      "subject": "White neon Open sign against curtains",
+      "crop": "4:3. Preserve the clear backing."
+    },
+    {
+      "slug": "led-moving-picture-displays",
+      "productId": "led-display-board-running-led-display-outdoor",
+      "imageId": "112dba144b8467fe",
+      "subject": "Blue scrolling LED board",
+      "crop": "4:3. Preserve the reflected lettering."
+    },
+    {
+      "slug": "name-plates-boards",
+      "productId": "residential-acrylic-led-name-plate",
+      "imageId": "5a5453e428bbfde0",
+      "subject": "House lettering on a light panel",
+      "crop": "Square."
+    },
+    {
+      "slug": "sign-letter",
+      "productId": "brass-sign-letter",
+      "imageId": "a93985e235c21397",
+      "subject": "Individual brass letters on a worktop",
+      "crop": "4:3."
+    },
+    {
+      "slug": "new-items",
+      "productId": "neon-led-sign-board",
+      "imageId": "5e2f5c250156b0f2",
+      "subject": "Neon lettering in Devanagari",
+      "crop": "Square."
+    },
+    {
+      "slug": "name-plates-boards",
+      "productId": "residential-acrylic-led-name-plate",
+      "imageId": "b2812a94956e6924",
+      "subject": "Backlit residential name plaque",
+      "crop": "Square."
+    },
+    {
+      "slug": "electronic-display-board",
+      "productId": "event-led-display",
+      "imageId": "503e986690f28e48",
+      "subject": "Event stage with LED panels",
+      "crop": "Square."
+    },
+    {
+      "slug": "electronic-display-board",
+      "productId": "outdoor-led-display",
+      "imageId": "44698f7a2fa43cde",
+      "subject": "Corner LED screen on a building",
+      "crop": "16:9."
+    },
+    {
+      "slug": "digital-standee",
+      "productId": "digital-advertising-standee",
+      "imageId": "f519bdfaadd70763",
+      "subject": "Freestanding digital advertising display",
+      "crop": "4:5 portrait."
+    },
+    {
+      "slug": "name-plates-boards",
+      "productId": "3d-aluminium-name-plate-2859294753033",
+      "imageId": "e4029cb1a97ed39a",
+      "subject": "Gold house number on a dark panel",
+      "crop": "Square."
+    },
+    {
+      "slug": "new-items",
+      "productId": "digital-table-top",
+      "imageId": "d47ace51a5dcc755",
+      "subject": "An angled table display",
+      "crop": "3:2."
+    },
+    {
+      "slug": "electronic-display-board",
+      "productId": "globe-led-display",
+      "imageId": "85d0c9bd64bfd85e",
+      "subject": "Spherical LED display",
+      "crop": "Square."
+    },
+    {
+      "slug": "led-video-wall",
+      "productId": "indoor-led-p1-8-video-wall-screen",
+      "imageId": "283937f1ef93e2fc",
+      "subject": "A technician beside a screen",
+      "crop": "2:1. Verify image permission."
+    },
+    {
+      "slug": "sign-boards-signages",
+      "productId": "corporate-identity-signage",
+      "imageId": "5532696cbbffb1bd",
+      "subject": "Curved wall showing a landscape",
+      "crop": "16:9. Check broad corporate signage product association."
+    },
+    {
+      "slug": "new-items",
+      "productId": "3d-led-dance-floor",
+      "imageId": "a5be994cc821693c",
+      "subject": "Patterned illuminated floor panels",
+      "crop": "4:3. Preserve the panel edges."
+    }
+  ]
+}
