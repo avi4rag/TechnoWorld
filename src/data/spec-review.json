@@ -1,0 +1,58 @@
+{
+  "p10-scrolling-led-display": {
+    "fields": ["Pixel Pitch"],
+    "note": "Confirm the pitch with sales. The product name says P10 and the specification lists 5 mm."
+  },
+  "advertising-led-display-screen": {
+    "fields": ["Pixel Pitch"],
+    "note": "Ask sales for the pixel pitch in millimetres. The listing does not give a measurement."
+  },
+  "ss-3d-name-board": {
+    "fields": ["Board Type", "Illumination Type"],
+    "note": "Confirm whether lighting is included. This listing describes a glow sign and also lists non-lit illumination."
+  },
+  "ss-backlit-letter": {
+    "fields": ["Base Material", "Material Grade", "Illumination", "Lighting"],
+    "note": "Confirm the metal and lighting before ordering. This listing mentions both aluminium and SS 304, with different lighting configurations."
+  },
+  "ss-backlit-steel-alphabet-letter": {
+    "fields": ["Thickness", "Letter Thickness"],
+    "note": "Ask which parts of the lettering the 1 mm and 2 mm measurements apply to."
+  },
+  "2-mm-indoor-led-video-wall": {
+    "fields": ["Pixel Pitch"],
+    "note": "Confirm the pixel pitch with sales. The product name says 2 mm and the specification lists P2.5."
+  },
+  "43-inch-advertising-screen": {
+    "fields": [],
+    "note": "The listed rate is per square foot. Ask for a total price for the 43-inch screen."
+  },
+  "indoor-p2-5-active-led": {
+    "fields": ["Pixel Pitch"],
+    "note": "Confirm the pitch with sales. The product name says P2.5 and the specification lists P3."
+  },
+  "steel-3d-letter-backlit-board": {
+    "fields": ["Lighting Type"],
+    "note": "Confirm whether the lettering is front-lit or backlit. Both appear in the listing."
+  },
+  "3d-brass-letter-backlit-sign-board": {
+    "fields": ["Lighting Type"],
+    "note": "Confirm whether the lettering is front-lit or backlit. Both appear in the listing."
+  },
+  "indoor-led-video-wall-display": {
+    "fields": ["Environmental Usage", "Usage"],
+    "note": "Confirm the intended location with sales. The listing mentions both indoor and semi-outdoor use."
+  },
+  "8-channel-smps": {
+    "fields": ["Base Material", "Display Type", "No. Of Channels"],
+    "note": "Confirm the number of channels and outputs. This power supply listing also contains details for a sign."
+  },
+  "advanced-cctv-surveillance-system-4-cam-setup": {
+    "fields": ["Camera Count"],
+    "note": "Ask how many cameras the quote includes. The product name says four and the specification lists two."
+  },
+  "backlit-steel-alphabet-letter-ss-2859296925762": {
+    "fields": ["Lighting", "Illumination", "Lighting Type"],
+    "note": "Ask whether backlighting is included. The specification lists non-lit lettering."
+  }
+}
