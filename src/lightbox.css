@@ -1,0 +1,35 @@
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  background: #070b10;
+  border: none;
+}
+.lightbox[open] {display: grid; grid-template-rows: auto minmax(0,1fr) auto; animation: enter .2s ease-out}
+.lb-bar,.lb-info {display: flex; align-items: center; gap: 15px; padding: 14px 4vw}
+.lb-bar span,.lb-info div {margin-right: auto}
+.lightbox button {width: 46px; height: 46px; border-radius: 50%; background: #141d29d9; color: white; display: grid; place-items: center}
+.lightbox button:hover {background: #324054}
+.lightbox button:disabled {opacity: .5}
+.lb-view {position: relative; min-width: 0}
+.lb-view button {position: absolute; top: calc(50% - 23px); left: 3%; z-index: 1}
+.lb-view button:last-child {left: auto; right: 3%}
+.lb-stage {overflow: auto; height: 100%; overscroll-behavior: contain}
+.lb-stage img {max-width: none; object-fit: contain; animation: enter .24s}
+.lb-info {padding-block: 22px; gap: 24px; font-weight: 650}
+.lb-info a {white-space: nowrap}
+.lb-info h2 {font-size: 1.22rem}
+.lb-info p {margin-top: 4px; color: #ccd5df; font-weight: 400}
+@media (max-width: 720px) {
+  .lb-info {flex-wrap: wrap; justify-content: center; gap: 14px; text-align: center; font-size: .92rem}
+  .lb-info div {width: 100%}
+  .lb-info h2 {font-size: 1.08rem}
+  .lb-info .primary {padding: 10px; font-size: .92rem}
+  .lb-bar {gap: 5px}
+}
