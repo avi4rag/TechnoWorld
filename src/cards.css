@@ -1,0 +1,141 @@
+.pc-card {
+  --pad: clamp(13px, 1.25vw, 20px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  container-type: inline-size;
+}
+.pc-card a { text-decoration: none; color: inherit; }
+.pc-media {
+  position: relative;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.pc-media a,
+.pc-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pc-media img { transition: transform .3s ease-out; }
+.pc-media .pc-fit img { object-fit: contain; }
+.catalogue[data-category="led-video-wall"] .pc-media { aspect-ratio: 1.45; }
+.pc-media button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  color: #0b1525;
+  border-radius: 5px;
+  background: #fff;
+  border: 1px solid #10182024;
+  transition: background .2s, color .2s;
+}
+.pc-media small {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  color: #fff;
+  background: #0b1525ed;
+  font-size: .8rem;
+  padding: 4px 8px;
+  pointer-events: none;
+}
+.pc-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  padding: var(--pad) var(--pad) 14px;
+  overflow-wrap: anywhere;
+}
+.pc-info h3 {
+  margin: 0;
+  font-size: 1.17rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.pc-info p {
+  margin: 0 0 8px;
+  line-height: 1.4;
+  font-size: .91rem;
+  color: var(--muted);
+}
+.pc-info p span + span::before { content: " · "; font-weight: 700; }
+.pc-price {
+  display: block;
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  font-size: 1.28rem;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.pc-price > span { color: var(--muted); font-size: .75em; font-weight: 500; letter-spacing: 0; }
+.pc-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 0 var(--pad) var(--pad);
+}
+.pc-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  font-size: .929rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  transition: color .18s, background .18s;
+}
+.pc-actions a:last-child {
+  padding: 8px 14px;
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+  border-radius: 5px;
+}
+@media (hover: hover) {
+  .pc-info a:hover, .pc-actions a:first-child:hover { color: var(--accent-text); text-decoration: underline; }
+  .pc-media a:hover img { transform: scale(1.025); }
+  .pc-media button:hover { background: var(--navy); color: #fff; }
+  .pc-actions a:last-child:hover { background: #c71927; color: #fff; }
+}
+@container (max-width: 295px) {
+  .pc-info h3 { font-size: 1.06rem; }
+  .pc-info, .pc-actions { --pad: 12px; }
+  .pc-actions a { font-size: .87rem; }
+  .pc-actions a:last-child { padding: 8px; }
+}
+@container (max-width: 242px) {
+  .pc-info, .pc-actions { --pad: 10px; }
+  .pc-media { aspect-ratio: 1.07; }
+  .catalogue[data-category="led-video-wall"] .pc-media { aspect-ratio: 1.23; }
+  .pc-media button { top: 5px; right: 5px; width: 35px; height: 35px; }
+  .pc-info { gap: 5px; padding-bottom: 8px; }
+  .pc-info h3 { font-size: 1rem; }
+  .pc-info p { font-size: .846rem; margin-bottom: 4px; }
+  .pc-price { font-size: 1.1rem; }
+  .pc-actions { flex-direction: column-reverse; align-items: stretch; gap: 0; padding-bottom: 0; }
+  .pc-actions a:last-child { padding: 7px 3px; }
+  .pc-actions a { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-media a:hover img { transform: none; }
+  .pc-media img, .pc-actions a, .pc-media button { transition: none; }
+}
