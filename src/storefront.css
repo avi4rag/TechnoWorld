@@ -1,0 +1,129 @@
+/* Navigation */
+.utility-strip,.store-footer {background: var(--navy); color: #f4f6fa}
+.utility-strip .wrap,.utility-strip a,.store-row,.wordmark,.store-actions,.desktop-nav,
+.desktop-nav button,.iconbtn,.footer-fine,.store-footer button,.footer-office a {
+  display: flex; align-items: center;
+}
+.utility-strip .wrap {height: 36px; font-size: .84375rem; font-weight: 500}
+.utility-strip a {gap: 7px}
+.utility-strip svg,.footer-office svg {width: 15px; height: 15px}
+.utility-strip span,.utility-strip a:last-child {border-left: 1px solid #ffffff4d; margin-left: 19px; padding-left: 19px; line-height: 1.1}
+.utility-strip span {color: #d8dee7}
+.utility-strip a:nth-of-type(2) {margin-left: auto}
+.utility-strip a:last-child {font-weight: 650; font-size: .91rem}
+.utility-strip a:hover,.store-footer a:hover,.store-footer button:hover {color: white; text-decoration: underline; text-underline-offset: 4px}
+.store-header {position: sticky; top: 0; z-index: 20; background: var(--bg); box-shadow: 0 1px 0 #12203819}
+.store-row {min-height: 80px; gap: 20px; justify-content: space-between; transition: min-height .22s}
+.compact .store-row {min-height: 66px}
+.wordmark {gap: 9px; font: 850 clamp(1.34rem,1.75vw,1.73rem)/1 'Manrope Variable',Arial,sans-serif; letter-spacing: -.058em; white-space: nowrap}
+.wordmark img {width: 2.08em; height: auto}
+.desktop-nav {gap: clamp(15px,1.74vw,33px); font-size: clamp(.9rem,1.08vw,1.01rem); font-weight: 650; white-space: nowrap}
+.desktop-nav button,.desktop-nav > a {padding-block: 15px; gap: 5px}
+.desktop-nav a:hover,.desktop-nav button:hover,.desktop-nav [aria-expanded=true],.desktop-nav a.active,.iconbtn:hover,.suggestions a:hover,.mobile-menu a:hover {color: var(--brand)}
+.desktop-nav button svg {transition: transform .2s}
+.desktop-nav button[aria-expanded=true] svg,.mobile-menu [open] svg {transform: rotate(180deg)}
+.store-actions {gap: 6px}
+.iconbtn {position: relative; justify-content: center; width: 40px; height: 44px}
+.iconbtn svg {width: 23px; stroke-width: 1.9}
+.bag b {position: absolute; right: 0; top: 2px; background: var(--accent); color: white; min-width: 17px; font-size: .75rem; line-height: 17px; border-radius: 12px; padding-inline: 3px}
+.store-actions .primary {margin-left: 15px; white-space: nowrap}
+.menu-toggle,.mobile-actions {display: none}
+.mega,.mobile-menu {
+  position: absolute; top: 100%; left: 0; right: 0; background: var(--bg);
+  border-top: 1px solid var(--line); box-shadow: 0 20px 28px #08111e26;
+  max-height: calc(100dvh - 116px); overflow: auto; overscroll-behavior: contain;
+  animation: enter .18s ease-out; white-space: normal;
+}
+.menu-groups {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3vw; padding-block: 25px; font-size: .92rem; font-weight: 500}
+.menu-groups > div {display: grid; align-content: start; gap: 6px}
+.menu-groups strong {display: block; margin: 6px 0 2px; font-family: var(--heading); font-size: 1.0625rem; font-weight: 800}
+.menu-groups img {width: 100%; height: clamp(90px,14vh,138px); object-fit: cover; border-radius: 5px}
+.menu-groups .menu-cover {width: clamp(140px,21vh,200px)}
+.menu-groups > div:last-child img {object-fit: contain; background: white}
+.menu-groups .menu-highlight img {height: 205px}
+.menu-base {display: flex; gap: 32px; padding-block: 17px; border-top: 1px solid var(--line)}
+.menu-base a:first-child {color: var(--brand)}
+.mobile-menu {padding: 10px 5% 28px; height: calc(100dvh - 100px); max-height: none}
+.compact .mobile-menu {height: calc(100dvh - 58px)}
+body:has(.mobile-menu) .mobile-actions {visibility: hidden}
+.mobile-menu a:not(.primary),.mobile-menu summary {display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); cursor: pointer; font-weight: 650; list-style: none}
+.mobile-menu summary::-webkit-details-marker {display: none}
+.mobile-menu details a:not(.primary) {font-weight: 500; font-size: .94rem; padding: 10px 16px; background: var(--surface)}
+.mobile-menu .primary {width: 100%; margin-top: 20px}
+
+/* Search */
+.site-search {width: min(735px,94vw); margin: min(12vh,120px) auto auto; border: none; border-radius: 10px; padding: 0; color: var(--text); background: var(--bg); max-height: 80dvh; overscroll-behavior: contain}
+.site-search[open] {animation: enter .22s}
+.site-search::backdrop {background: #070f1ec2}
+.site-search form {position: sticky; top: 0; display: flex; gap: 14px; align-items: center; padding: 12px 18px 12px 24px; background: var(--bg); border-bottom: 1px solid var(--line)}
+.site-search input {background: none; min-width: 0; flex: 1; font-size: 1.1rem; border: 0; padding: 8px 0; outline: 0}
+.site-search form:focus-within {border-color: var(--brand)}
+.suggestions {display: flex; gap: 24px; padding: 22px 26px; font-size: .96rem}
+.suggestions > div:first-child:not(:only-child) {flex: 0 0 31%}
+.suggestions h2 {margin-bottom: 10px; font-weight: 650; font-size: .94rem; color: var(--muted); letter-spacing: -.015em}
+.suggestions a {display: flex; align-items: center; gap: 13px; font-weight: 600; padding: 7px 0}
+.suggestions img {width: 63px; height: 50px; object-fit: cover; border-radius: 4px}
+.suggestions small {display: block; font-size: .875rem; font-weight: 500; color: var(--muted)}
+.search-all {display: block; text-align: center; padding: 15px; font-weight: 700; background: var(--surface); color: var(--brand)}
+
+/* Business and sales links */
+.store-footer {color: #c8d0dc; font-size: .94rem}
+.footer-main {display: grid; gap: 3vw; grid-template-columns: 1.25fr 1fr .77fr .7fr 1.2fr; padding-block: 58px}
+.footer-main > div {display: grid; gap: 10px; align-content: start; justify-items: start}
+.footer-main h2 {font-size: 1.07rem; letter-spacing: -.01em; margin-bottom: 9px}
+.footer-main h2,.footer-main .wordmark {color: white}
+.footer-brand p {max-width: 31ch; margin: 8px 0 0}
+.footer-brand p:last-child {font-size: .88rem}
+.footer-office address {font-style: normal}
+.footer-office a,.footer-fine button {gap: 8px}
+.footer-office a {overflow-wrap: anywhere}
+.footer-fine {border-top: 1px solid #ffffff30; gap: 24px; padding-block: 22px; font-size: .875rem}
+.footer-fine span {margin-right: auto}
+@media(max-width: 1270px) {
+  .store-row {gap: 12px}
+  .desktop-nav {font-size: .89rem; gap: 15px}
+  .store-actions {gap: 0}
+  .store-actions .primary {margin-left: 10px; padding: 11px 14px; font-size: .91rem}
+  .footer-main {grid-template-columns: 1.1fr 1fr .8fr .85fr 1.15fr; gap: 20px}
+}
+@media(max-width: 1160px) {
+  .desktop-nav {display: none}
+  .menu-toggle {display: flex; margin-left: 14px}
+  .store-row {min-height: 72px}
+  .footer-main {grid-template-columns: 1fr 1fr 1fr 1.3fr; gap: 28px}
+  .footer-brand {grid-column: 1/-1}
+  .footer-brand p {max-width: none; margin: 0}
+}
+@media(max-width: 870px) {
+  .footer-main {grid-template-columns: 1fr 1fr; gap: 30px 20px}
+  .utility-strip span {display: none}
+}
+@media(max-width: 740px) {
+  .utility-strip a:nth-of-type(2),.store-actions .primary {display: none}
+  .utility-strip a:last-child {margin-left: auto; padding-left: 0; border: none; font-size: .8125rem}
+  .utility-strip .wrap {height: 32px; font-size: .8125rem}
+  .utility-strip a {gap: 5px}
+  .store-row {min-height: 64px}
+  .compact .store-row {min-height: 58px}
+  .wordmark {font-size: clamp(1.1rem,5.2vw,1.4rem); gap: 6px}
+  .menu-toggle {margin-left: 2px}
+  .store-actions {margin-right: -7px}
+  .site-search {margin-top: 3vh; max-height: 90dvh}
+  .site-search form {gap: 8px; padding: 8px 7px 8px 13px}
+  .site-search input {font-size: 1rem}
+  .site-search form > svg {width: 18px}
+  .suggestions {flex-direction: column-reverse; gap: 20px; padding: 16px 18px}
+  .footer-main {padding-block: 36px; font-size: .9rem; gap: 26px 18px}
+  .footer-main > div {gap: 11px}
+  .footer-main > div:nth-child(4),.footer-office {grid-column: 1/-1}
+  .footer-fine {flex-wrap: wrap; gap: 12px 22px}
+  .footer-fine span {width: 100%; order: 1}
+  body:has(.mobile-actions) .store-footer {padding-bottom: calc(54px + env(safe-area-inset-bottom))}
+  .mobile-actions {position: fixed; bottom: 0; left: 0; right: 0; z-index: 15; display: grid; grid-template-columns: .9fr 1.1fr; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -2px 14px #07112315; color: white; background: var(--navy)}
+  .mobile-actions a {display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 52px; font-weight: 700; font-size: .94rem}
+  .mobile-actions a+a {background: var(--accent)}
+}
+@media(max-width: 359px) {
+  .store-row .wordmark {font-size: 1rem}
+  .store-actions .iconbtn {width: 35px}
+}
