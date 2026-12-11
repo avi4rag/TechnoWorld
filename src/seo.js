@@ -1,4 +1,4 @@
-﻿import products from './data/products.json' with {type:'json'};
+import products from './data/products.json' with {type:'json'};
 import categories from './data/categories.json' with {type:'json'};
 import company from './data/company.json' with {type:'json'};
 import images from './data/image-map.json' with {type:'json'};
@@ -7,6 +7,7 @@ import pricing from './data/pricing.json' with {type:'json'};
 const origin = 'https://www.technoworldpro.com';
 const pages = {
   '/': ['LED Displays & Signage', 'Explore LED display boards, video walls, sign letters and name plates from Techno World in New Delhi. Compare specifications and prepare an enquiry.'],
+  '/categories': ['Product Categories', 'Find LED displays, signs, name plates, kiosks and security equipment by category in the Techno World catalogue.'],
   '/products': ['Product Catalogue', 'Browse the Techno World catalogue by product category, compare specifications, and add products to your quote enquiry.'],
   '/simulator': ['LED Board Simulator', 'Preview your message on an LED matrix. Choose text, colour, pitch, direction and speed and include your settings in an enquiry.'],
   '/quote': ['Your Quote Basket', 'Review saved products and prepare one enquiry for Techno World.'],
@@ -30,7 +31,8 @@ export function getSeo(pathname){
   const [name,description]=product ? [product.name, product.name+' from Techno World in New Delhi. View '+product.category.toLowerCase()+' specifications, gallery and enquiry options.'] :
     category ? [category.name, 'Browse '+category.name+' from Techno World in New Delhi. Compare product specifications, images and enquiry options.'] : pages[path] || pages['/404'];
   const title=name+' | Techno World'+(product?' · '+product.id.split('-').filter(x=>/^\d{8,}$/.test(x)).join(''):'');
-  const photo=product && images[product.images?.[0]]?.full?.url;
+  const photo=path==='/' ? '/media/ember.webp' :
+    product && product.images[0] !== 'd32fb6cc9986788d' && images[product.images?.[0]]?.full?.url;
   const ogImage=photo ? absolute(photo) : null;
   const crumbs=[['Home','/']];
   const graph=[];
@@ -48,7 +50,7 @@ export function getSeo(pathname){
   if(path!=='/') crumbs.push([name,path]);
   graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(link)}))});
   if(['/','/about','/contact'].includes(path)){
-    graph.push({'@type':'LocalBusiness','@id':absolute('/#business'),name:company.name,url:origin,telephone:company.structuredPhone,address:company.address.registeredAddress,geo:company.mapCoordinates,taxID:company.gstNumber});
+    graph.push({'@type':'LocalBusiness','@id':absolute('/#business'),name:company.name,url:origin,telephone:company.structuredPhone,email:company.email,address:company.address.registeredAddress,geo:company.mapCoordinates,taxID:company.gstNumber});
   }
   const robots=(!product && !category && (!pages[path] || ['/404','/quote'].includes(path)))?'noindex,follow':'index,follow';
   return {title:title.replace(/ · $/,''),description,url,robots,image:ogImage,graph:{'@context':'https://schema.org','@graph':graph}};
