@@ -1,14 +1,21 @@
-﻿import React,{Suspense,lazy,useEffect,useState} from 'react';
-import {createRoot} from 'react-dom/client';import {BrowserRouter,Link,NavLink,useLocation} from 'react-router-dom';
-import {Moon,Sun,Menu,X,ShoppingBag,Phone,MessageCircle,MapPin} from 'lucide-react';import {MotionConfig,motion} from 'framer-motion';
-import '@fontsource-variable/space-grotesk/latin.css';import './theme.css';import Home from './Home';import company from './data/company.json';import nav from './data/navigation.json';import {applySeo} from './seo';
-const Catalog=lazy(()=>import('./Catalog'));const Experience=lazy(()=>import('./Experience'));
-function Brand(){return <Link className="brand" to="/" aria-label="Techno World home"><img src="/mark.svg" width="35" height="35" alt=""/>Techno World<span>.</span></Link>}
-function App(){const {pathname,hash}=useLocation();const [open,menu]=useState(false),[theme,setTheme]=useState(document.documentElement.dataset.theme||'light'),[basket,setBasket]=useState(()=>{try{let v=JSON.parse(localStorage.getItem('tw-basket'));return Array.isArray(v)?v:[]}catch{return []}}),[notice,notify]=useState('');
-useEffect(()=>{menu(false);applySeo(pathname);if(hash){setTimeout(()=>document.getElementById(hash.slice(1))?.scrollIntoView(),200)}else window.scrollTo(0,0)},[pathname,hash]);
-useEffect(()=>{try{localStorage.setItem('tw-basket',JSON.stringify(basket))}catch{}},[basket]);useEffect(()=>{let media=matchMedia('(prefers-color-scheme:dark)');function change(){if(!localStorage.getItem('tw-theme')){const next=media.matches?'dark':'light';setTheme(next);document.documentElement.dataset.theme=next}}media.addEventListener('change',change);return()=>media.removeEventListener('change',change)},[]);
-function toggle(){let next=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;setTheme(next);localStorage.setItem('tw-theme',next)}
-function add(p){setBasket(b=>b.some(x=>x.id===p.id)?b:[...b,p]);notify(p.name+' saved to your quote');setTimeout(()=>notify(''),2500)}
-let route=pathname.split('/')[1];let page=!route?<Home/>:['products','category','product','videos'].includes(route)?<Catalog add={add} basket={basket}/>:['simulator','contact','quote','about','how-we-work','terms','privacy','testimonials'].includes(route)?<Experience basket={basket} add={add} remove={id=>setBasket(b=>b.filter(p=>p.id!==id))}/>:<section className="wrap errorpage"><p className="eyebrow">404</p><h1>Page not found</h1><Link to="/products" className="primary">Browse products</Link></section>;
-return <MotionConfig reducedMotion="user"><a className="skip" href="#main">Skip to content</a><header className="top"><div className="wrap bar"><Brand/><nav className={open?'nav expanded':'nav'} aria-label="Main navigation">{nav.map(([label,to])=><NavLink key={to} to={to}>{label}</NavLink>)}</nav><div className="utilities"><button aria-label="Switch colour theme" className="iconbtn" onClick={toggle}>{theme==='light'?<Moon/>:<Sun/>}</button><Link to="/quote" className="basket"><ShoppingBag size={17}/> <span>Quote basket</span><b>{basket.length}</b></Link><button aria-label={open?'Close menu':'Open menu'} aria-expanded={open} className="menu iconbtn" onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></div></header><main id="main" tabIndex="-1"><Suspense fallback={<p className="wrap pending" role="status">Loading…</p>}>{page}</Suspense></main><footer><div className="wrap foot"><div><Brand/><p><MapPin size={15}/> {company.address.contactText}</p><a href={'tel:'+company.structuredPhone}>{company.structuredPhone}</a><p>GST {company.gstNumber}</p></div><div>{[['Products','/products'],['LED simulator','/simulator'],['Videos','/videos'],['How we work','/how-we-work']].map(([t,u])=><Link key={u} to={u}>{t}</Link>)}</div><div>{[['Company','/about'],['Testimonials','/testimonials'],['Contact','/contact'],['Privacy','/privacy'],['Terms','/terms']].map(([t,u])=><Link key={u} to={u}>{t}</Link>)}</div></div></footer><aside className="dock" aria-label="Contact shortcuts"><a href={'tel:'+company.structuredPhone} aria-label="Call Techno World"><Phone size={17}/></a><Link to="/contact#enquiry" aria-label="WhatsApp enquiry"><MessageCircle size={19}/></Link></aside><div className="toast" role="status">{notice&&<motion.div initial={{opacity:0}} animate={{opacity:1}}>{notice}</motion.div>}</div></MotionConfig>}
-createRoot(document.getElementById('root')).render(<BrowserRouter><App/></BrowserRouter>);
+import React from 'react'
+import {createRoot,hydrateRoot} from 'react-dom/client'
+import {BrowserRouter} from 'react-router-dom'
+import App from './App'
+
+async function mount() {
+  const section = location.pathname.split('/')[1]
+  const initial = {}
+  if (['products','product','category','videos'].includes(section)) {
+    initial.CatalogView = (await import('./Catalog')).default
+  } else if (section && section !== 'categories' && section !== '404') {
+    initial.ExperienceView = (await import('./Experience')).default
+  }
+  const root = document.getElementById('root')
+  const app = <BrowserRouter><App {...initial}/></BrowserRouter>
+  const canonical = document.querySelector('link[rel=canonical]')?.href
+  const sameRoute = canonical && new URL(canonical).pathname === (location.pathname.replace(/\/$/,'') || '/')
+  if (root.hasChildNodes() && sameRoute && !location.search) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}
+mount()
