@@ -1,0 +1,65 @@
+"""Exercise home, menu, gallery, quote, catalogue and mobile actions against a local build."""
+from pathlib import Path
+import sys
+from urllib.parse import urlparse
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'analysis/scripts/.deps'))
+from playwright.sync_api import sync_playwright, expect
+
+base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4174'
+assert urlparse(base).hostname in {'localhost','127.0.0.1'}
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    p=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
+    p.set_default_timeout(10000)
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+    p.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+    p.goto(base+'/')
+    p.get_by_label('Next slide').click()
+    expect(p.locator('.showcase h1')).to_contain_text('Video Walls')
+    p.keyboard.press('ArrowRight')
+    expect(p.locator('.showcase h1')).to_contain_text('Backlit')
+    p.locator('.desktop-nav > button').first.click()
+    expect(p.locator('.menu-groups > div a:not([aria-hidden])')).to_have_count(34)
+    p.locator('.mega').get_by_text('Electronic Display Boards',exact=True).click()
+    p.wait_for_url('**/category/electronic-display-board')
+    p.locator('main a[href="/simulator"]').first.click()
+    p.wait_for_url('**/simulator')
+    p.get_by_label('Search products',exact=True).click()
+    p.get_by_label('Search products and categories').fill('running display')
+    p.locator('.suggestions a[href="/product/led-running-display"]').click()
+    p.locator('.cat-main-image').click()
+    p.get_by_label('Zoom in',exact=True).click()
+    expect(p.locator('.lb-stage img')).to_have_css('cursor','zoom-out')
+    p.keyboard.press('ArrowRight')
+    expect(p.locator('.lb-bar span')).to_contain_text('2 /')
+    p.keyboard.press('Escape')
+    expect(p.locator('.lightbox')).to_have_count(0)
+    p.locator('.store-row .wordmark').click()
+    p.locator('.more-ranges').first.click()
+    expect(p.locator('.range-grid a')).to_have_count(16)
+    p.locator('.product-switch').get_by_text('Signage',exact=True).click()
+    expect(p.locator('.featured-grid .pc-card')).to_have_count(4)
+    p.locator('.finish-list button').first.click()
+    expect(p.locator('.materials h3')).to_contain_text('Acrylic')
+    p.locator('.gallery-filters').get_by_text('Name Plates',exact=True).click()
+    p.locator('.gallery-grid button').first.click()
+    p.keyboard.press('ArrowRight')
+    p.locator('.lb-info .primary').click()
+    p.wait_for_url('**/contact?product=*')
+    expect(p.locator('.ex-basket-item').first).to_be_visible()
+    p.set_viewport_size({'width':360,'height':800})
+    p.get_by_label('Open menu',exact=True).click()
+    p.locator('.mobile-menu summary').first.click()
+    p.locator('.mobile-menu').get_by_text('LED Video Walls',exact=True).click()
+    p.wait_for_url('**/category/led-video-wall')
+    p.locator('.pc-info h3 a').first.click()
+    expect(p.locator('.cat-main-image')).to_be_visible()
+    slug=p.url.rstrip('/').split('/')[-1]
+    expect(p.locator('.mobile-actions a').last).to_have_attribute('href','/contact?product='+slug)
+    p.locator('.mobile-actions a').last.click()
+    expect(p.locator('.ex-basket-item').first).to_be_visible()
+    assert not errors,errors
+    browser.close()
+    print('PASS navigation, search, slideshow, simulator link, gallery, keyboard zoom, material choices, mobile product quote.')
