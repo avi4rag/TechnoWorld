@@ -91,6 +91,8 @@
 .gallery-grid {grid-auto-rows: min(16.5vw,260px); gap: 14px}
 .gallery-grid button {overflow: hidden; border-radius: 6px; position: relative; background: var(--surface)}
 .gallery-grid:not(.few) button:first-child {grid-column: span 2; grid-row: span 2}
+.gallery-grid button[data-wide] img {object-position: 31% center}
+.gallery-grid button[data-wide] {grid-column: span 2}
 .gallery-grid button svg {position: absolute; right: 12px; bottom: 12px; color: white; filter: drop-shadow(0 1px 3px black)}
 .sales-strip .wrap {display: flex; align-items: center; gap: 30px; padding-block: 37px}
 .sales-strip h2 {font-size: clamp(1.45rem,2vw,1.9rem)}
@@ -166,20 +168,26 @@
 }
 @media(max-width: 700px) {
   .showcase {--hero: auto; background: #080f1b}
-  .showcase-photo {position: relative; height: clamp(190px,54vw,310px); overflow: hidden}
+  .showcase-photo {position: relative; height: clamp(210px,57vw,310px); overflow: hidden}
   .showcase .showcase-photo img,.showcase:not(.slide-0) .showcase-photo img {width: 100%; object-fit: cover; object-position: center 43%}
-  .showcase.slide-0 .showcase-photo img {object-position: 98% 20%}
-  .showcase .showcase-photo::after,.showcase:not(.slide-0) .showcase-photo::after {background: linear-gradient(0deg,#080f1b,transparent 31%)}
+  .showcase.slide-0 .showcase-photo img {object-position: 96% 20%}
+  .showcase .showcase-photo::after,.showcase:not(.slide-0) .showcase-photo::after {background: linear-gradient(0deg,#080f1b 3%,#080f1bca 19%,transparent 34%)}
   .showcase-copy {min-height: 0; padding: 0 0 23px; margin-top: -10px; text-align: left}
   .showcase-copy h1 {font-size: clamp(2rem,8.4vw,2.6rem); line-height: 1.12}
   .showcase-copy p {font-size: .97rem; max-width: 46ch; margin-top: 12px; color: #dce2ed; line-height: 1.45}
-  .showcase-copy > div:first-child {min-height: 151px}
+  .showcase-copy > div:first-child {min-height: 129px}
   .showcase-links {width: 100%; margin-top: 19px}
   .showcase-links a {flex: 1; font-size: .9rem; padding: 11px 5px}
-  .slide-controls {position: static; margin-top: 14px; width: 100%; gap: 7px}
+  .slide-controls {bottom: calc(100% + 8px); width: 100%; gap: 7px}
+  .slide-controls small {margin-right: auto; font-weight: 550; order: -1}
+  .slide-controls .slide-tabs {position: absolute; left: 50%; transform: translateX(-50%)}
+  .slide-controls .slide-step:first-of-type {margin-left: auto}
+  .slide-controls .slide-step {background: #081220b3}
+  .slide-controls .slide-step:hover {color: white; background: #233348}
+
   .slide-tabs {gap: 5px}
   .slide-tabs button {width: 24px; height: 35px}
-  .slide-controls small {font-size: .75rem; color: #bdc7d5}
+  .slide-controls small {font-size: .75rem; color: #ecf0f7}
   .slide-step {height: 36px; width: 36px; border-color: #ffffff6b}
   .finish-list button {font-size: .86rem; padding: 5px; line-height: 1.2}
   .finish-list {gap: 8px; margin-block: 20px}
@@ -189,6 +197,7 @@
 }
 @media(max-width: 370px) {
   .showcase-links a {font-size: .84rem}
+  .slide-controls .slide-tabs {left: 53%}
   .showcase-copy p {font-size: .94rem}
   .range h3 {font-size: .94rem}
   .sales-strip .wrap {gap: 12px}

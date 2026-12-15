@@ -184,8 +184,8 @@ function Gallery() {
       }}>{f}</button>)}</div>
     </div>
     <div className={'gallery-grid'+(items.length<5?' few':'')}>
-      {items.slice(0,limit).map((p,i) => <button key={p.imageId} onClick={() => select(i)} aria-label={'Open '+p.subject}>
-        <ProductImage imageId={p.imageId} sizes={i===0?'(max-width: 740px) 95vw, 44vw':'(max-width: 740px) 45vw, 25vw'} alt={p.subject}/>
+      {items.slice(0,limit).map((p,i) => <button key={p.imageId} data-wide={p.wide || undefined} onClick={() => select(i)} aria-label={'Open '+p.subject}>
+        <ProductImage imageId={p.imageId} sizes={i===0 || p.wide?'(max-width: 740px) 95vw, 44vw':'(max-width: 740px) 45vw, 25vw'} alt={p.subject}/>
         <Maximize2 size={18}/>
       </button>)}
     </div>

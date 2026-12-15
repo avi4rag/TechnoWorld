@@ -103,9 +103,9 @@
       "group": "Signage"
     },
     {
-      "productId": "3d-acrylic-sign-board",
-      "imageId": "1e3043b524e2cffc",
-      "subject": "Lit letters on a ribbed storefront",
+      "productId": "brass-sign-letter",
+      "imageId": "a93985e235c21397",
+      "subject": "Brass letters laid out before mounting",
       "group": "Signage"
     },
     {
@@ -127,10 +127,11 @@
       "group": "Name Plates"
     },
     {
-      "productId": "brass-sign-letter",
-      "imageId": "a93985e235c21397",
-      "subject": "Individual brass letters on a worktop",
-      "group": "Letters"
+      "productId": "3d-acrylic-sign-board",
+      "imageId": "1e3043b524e2cffc",
+      "subject": "Lit letters on a ribbed storefront",
+      "group": "Signage",
+      "wide": true
     },
     {
       "productId": "neon-led-sign-board",
