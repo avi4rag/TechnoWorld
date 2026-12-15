@@ -10,24 +10,26 @@ sys.path.insert(0, str(ROOT / "analysis/scripts/.deps"))
 from playwright.async_api import async_playwright
 
 
-async def audit(base, fast=False):
+async def audit(base, fast=False, resume=False):
     out = ROOT / "docs/screenshots"
     out.mkdir(parents=True, exist_ok=True)
     routes = ["/" + p.parent.relative_to(ROOT / "dist").as_posix().strip(".") for p in (ROOT / "dist").rglob("index.html")]
     representatives = [u for u in routes if not u.startswith(("/category/", "/product/"))]
     representatives += [next(u for u in routes if u.startswith(prefix)) for prefix in ["/category/", "/product/"]]
+    prior = json.loads((out/"checks.json").read_text()) if resume else {"checks":[]}
+    complete = {(r["width"],r["theme"],r["path"]) for r in prior["checks"] if r["path"] != "/" and (not r["capture"] or (out/r["capture"]).exists()) and not r["broken"] and r["overflow"]<=1 and r["theme"] in ("light","dark")}
     errors = []
-    summaries = []
+    summaries = [r for r in prior["checks"] if (r["width"],r["theme"],r["path"]) in complete]
     async with async_playwright() as runner:
         browser = await runner.chromium.launch(headless=True)
         work = asyncio.Queue()
         for width in [390,1440]:
             for theme in ["light","dark"]:
                 for url in (representatives if fast else routes):
-                    work.put_nowait((width,theme,url,True))
-        for width in [360,768,1024,1920]:
+                    if (width,theme,url) not in complete: work.put_nowait((width,theme,url,True))
+        for width in [360,768,1024,1366,1920]:
             for url in representatives:
-                work.put_nowait((width,"light",url,False))
+                if (width,"light",url) not in complete: work.put_nowait((width,"light",url,False))
         async def worker():
             context = await browser.new_context(reduced_motion="reduce", device_scale_factor=1)
             page = await context.new_page()
@@ -40,9 +42,9 @@ async def audit(base, fast=False):
                 image=folder/((url.strip("/") or "home").replace("/","--")+".jpg")
                 try:
                     await page.set_viewport_size({"width":width,"height":844 if width<768 else 960})
-                    await page.emulate_media(color_scheme=theme)
-                    await page.goto(base+url,wait_until="networkidle",timeout=45000)
-                    await page.locator("h1").first.wait_for(timeout=6000)
+                    await page.add_init_script("localStorage.setItem('tw-theme', " + json.dumps(theme) + ")")
+                    await page.goto(base+url,wait_until="networkidle",timeout=90000)
+                    await page.locator("h1").first.wait_for(timeout=30000)
                     state=await page.evaluate("""async () => {
                       for (const i of document.images) i.loading='eager';
                       await Promise.all([...document.images].map(i=>i.decode().catch(()=>null)));
@@ -61,16 +63,19 @@ async def audit(base, fast=False):
                 if len(summaries)%50==0: print("Checked",len(summaries),flush=True)
                 work.task_done()
             await context.close()
-        await asyncio.gather(*(worker() for _ in range(4)))
+        await asyncio.gather(*(worker() for _ in range(1 if resume else 4)))
         await browser.close()
-    (out/"checks.json").write_text(json.dumps({"checks":summaries,"errors":errors},indent=2),encoding="utf-8")
+    (out/("checks-templates.json" if fast else "checks.json")).write_text(json.dumps({"checks":summaries,"errors":errors},indent=2),encoding="utf-8")
     print("Checks",len(summaries),"Errors",len(errors),flush=True)
-    if errors: print(json.dumps(errors[:8],ensure_ascii=True))
+    if errors:
+        print(json.dumps(errors[:8],ensure_ascii=True))
+        sys.exit(1)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--base",default="http://127.0.0.1:4173")
     parser.add_argument("--representative",action="store_true")
+    parser.add_argument("--resume",action="store_true")
     args=parser.parse_args()
-    asyncio.run(audit(args.base,args.representative))
+    asyncio.run(audit(args.base,args.representative,args.resume))
