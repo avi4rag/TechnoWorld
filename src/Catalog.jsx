@@ -1,10 +1,11 @@
-﻿import React, {useEffect, useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {Link, useLocation, useParams, useSearchParams} from 'react-router-dom'
 import {ChevronDown, LayoutGrid, Search} from 'lucide-react'
 import {byId, categoryFor, products, videos} from './catalogData'
 import {categoryBySlug, categoryName, ranges} from './range'
 import ProductCard from './ProductCard'
 import ProductDetail, {QuickView, Trail, VideoCard} from './ProductDetail'
+import {searchProducts} from './search'
 import './catalog.css'
 
 export {VideoCard}
@@ -71,17 +72,10 @@ function Browse({category, quick}) {
   const active = category || categoryBySlug.get(filter)
   const scope = active ? featured.filter(p => active.productIds.includes(p.id)) : featured
   const units = [...new Set(scope.map(p => p.priceUnit?.toLowerCase()).filter(Boolean))]
-  const query = search.trim().toLowerCase()
-  const list = scope.filter(p => {
-    if (unit && p.priceUnit?.toLowerCase() !== unit) return false
-    if (!query) return true
-    const terms = [p.name, p.category, ...Object.values(p.specs), categoryName(categoryFor(p).slug)]
-    return terms.join(' ').toLowerCase().includes(query)
-  })
+  const list = searchProducts(scope, search)
+    .filter(p => !unit || p.priceUnit?.toLowerCase() === unit)
   if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'en-IN'))
   else if (sort === 'price') list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
-  else if (query) list.sort((a, b) =>
-    Number(b.name.toLowerCase().includes(query)) - Number(a.name.toLowerCase().includes(query)))
 
   const heading = category ? categoryName(category.slug) : 'Product Catalogue'
   const tip = categoryTips[active?.slug]

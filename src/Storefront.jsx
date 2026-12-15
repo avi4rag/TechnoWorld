@@ -6,6 +6,7 @@ import nav from './data/navigation.json'
 import {categories, products, priceFor, imageFor} from './catalogData'
 import {cover, categoryName, productById, ranges} from './range'
 import {phoneUrl, salesEmail} from './contactConfig'
+import {searchProducts, searchCategories} from './search'
 import './storefront.css'
 
 const phone = '+91 79426 37520'
@@ -73,10 +74,8 @@ function SiteSearch({close}) {
     return () => dialog.close()
   }, [])
   const q = query.trim().toLowerCase()
-  const matches = text => text.toLowerCase().includes(q)
-  const groups = categories.filter(c => matches(c.name) || matches(categoryName(c.slug))).slice(0,4)
-  const hits = q ? products.filter(p => matches([p.name,p.category,...Object.values(p.specs)].join(' ')))
-    .sort((a,b) => Number(matches(b.name)) - Number(matches(a.name))) :
+  const groups = searchCategories(q).slice(0,4)
+  const hits = q ? searchProducts(products,q) :
     ['led-running-display','reception-logo-signage','customized-led-sign-board','active-led-video-wall'].map(id => productById.get(id)).filter(Boolean)
 
   return <dialog className="site-search" ref={ref} onCancel={close} aria-label="Product search"
