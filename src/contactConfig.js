@@ -1,5 +1,6 @@
 import company from './data/company.json';
 
+export const salesPhone = company.structuredPhone.replace(/^(\+\d+)-(\d{5})(\d{5})$/, '$1 $2 $3');
 export const phoneUrl = 'tel:' + company.structuredPhone.replace(/[^+\d]/g, '');
 // Corporate Office entry in analysis/pages/enquiry.md and sign photo e9f51b19a0006ced.
 export const salesEmail = company.email;

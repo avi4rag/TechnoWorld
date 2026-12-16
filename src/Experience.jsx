@@ -4,13 +4,12 @@ import { ChevronRight, Mail, MapPin, Pause, Phone, Play, Star, Video } from 'luc
 import company from './data/company.json';
 import community from './data/community.json';
 import { images } from './catalogData';
-import { phoneUrl, salesEmail } from './contactConfig';
+import { phoneUrl, salesEmail, salesPhone } from './contactConfig';
 import BoardPreview from './BoardPreview';
 import Enquiry from './Enquiry';
 import './experience.css';
 
 const colors = { Amber: '#ffad21', Red: '#ff3830', Green: '#4de990', Blue: '#48aaff', White: '#eef6ff' };
-const salesPhone = company.structuredPhone.replace(/^(\+\d+)-(\d{5})(\d{5})$/, '$1 $2 $3');
 const steps = [
   ['Enquiry', 'Share the width and height of the available space, the location and how far away viewers will stand.'],
   ['Design', 'For signs, discuss lettering, finish and lighting. For LED displays, ask about pixel pitch and the type of content you will show.'],

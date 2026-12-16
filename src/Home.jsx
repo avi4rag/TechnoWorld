@@ -3,7 +3,7 @@ import {Link} from 'react-router-dom'
 import {ChevronDown, ChevronLeft, ChevronRight, ChevronUp, FileText, LayoutGrid, Maximize2, Phone} from 'lucide-react'
 import {categories, images, quoteFor} from './catalogData'
 import {cover, categoryBySlug, categoryName, productById, ranges} from './range'
-import {phoneUrl} from './contactConfig'
+import {phoneUrl, salesPhone} from './contactConfig'
 import ProductCard, {ProductImage} from './ProductCard'
 import Lightbox from './Lightbox'
 import selection from './data/showroom.json'
@@ -207,7 +207,7 @@ export default function Home() {
           <h2>Need help sizing your sign?</h2>
           <p>Share the width of your wall and where people will see it from.</p>
         </div>
-        <a href={phoneUrl}><Phone size={18}/>+91 79426 37520</a>
+        <a href={phoneUrl}><Phone size={18}/>{salesPhone}</a>
         <Link to="/contact" className="primary">Get a Quote</Link>
       </div>
     </section>

@@ -5,11 +5,10 @@ import company from './data/company.json'
 import nav from './data/navigation.json'
 import {categories, products, priceFor, imageFor} from './catalogData'
 import {cover, categoryName, productById, ranges} from './range'
-import {phoneUrl, salesEmail} from './contactConfig'
+import {phoneUrl, salesEmail, salesPhone} from './contactConfig'
 import {searchProducts, searchCategories} from './search'
 import './storefront.css'
 
-const phone = '+91 79426 37520'
 const mapUrl = company.mapLinks[0].url
 
 function Brand() {
@@ -150,7 +149,7 @@ export function Header({count}) {
         <a href={mapUrl} target="_blank" rel="noreferrer"><MapPin/>New Delhi, India</a>
         <span>GSTIN {company.gstNumber}</span>
         <Link to="/#gallery"><Images/>Product Gallery</Link>
-        <a href={phoneUrl}><Phone/>{phone}</a>
+        <a href={phoneUrl}><Phone/>{salesPhone}</a>
       </div>
     </div>
     <header className={'store-header'+(compact?' compact':'')} ref={root}
@@ -240,7 +239,7 @@ export function Footer() {
         <h2>New Delhi office</h2>
         <address>{company.address.contactText}</address>
         <a href={mapUrl} target="_blank" rel="noreferrer"><MapPin/>Get directions</a>
-        <a href={phoneUrl}><Phone/>{phone}</a>
+        <a href={phoneUrl}><Phone/>{salesPhone}</a>
         <a href={'mailto:'+salesEmail}><Mail/>{salesEmail}</a>
       </div>
     </div>
