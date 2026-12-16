@@ -2,6 +2,7 @@ import products from './data/products.json' with {type:'json'};
 import categories from './data/categories.json' with {type:'json'};
 import company from './data/company.json' with {type:'json'};
 import images from './data/image-map.json' with {type:'json'};
+import covers from './data/covers.json' with {type:'json'};
 import pricing from './data/pricing.json' with {type:'json'};
 
 const origin = 'https://www.technoworldpro.com';
@@ -32,6 +33,7 @@ export function getSeo(pathname){
     category ? [category.name, 'Browse '+category.name+' from Techno World in New Delhi. Compare product specifications, images and enquiry options.'] : pages[path] || pages['/404'];
   const title=name+' | Techno World'+(product?' · '+product.id.split('-').filter(x=>/^\d{8,}$/.test(x)).join(''):'');
   const photo=path==='/' ? '/media/ember.webp' :
+    category ? images[covers[category.slug]]?.full.url :
     product && product.images[0] !== 'd32fb6cc9986788d' && images[product.images?.[0]]?.full?.url;
   const ogImage=photo ? absolute(photo) : null;
   const crumbs=[['Home','/']];
@@ -41,7 +43,10 @@ export function getSeo(pathname){
     const parent=categories.find(c=>c.name===product.category);
     if(parent) crumbs.push([parent.name,'/category/'+parent.slug]);
     const schema={'@type':'Product',name,sku:product.id,description,category:product.category,url};
-    if(ogImage) schema.image=ogImage;
+    if (ogImage) schema.image = product.images.map(id => absolute(images[id].full.url));
+    schema.additionalProperty = Object.entries(product.specs).map(([name, value]) => ({
+      '@type':'PropertyValue', name, value
+    }));
     if((pricing.overrides?.[product.id] || pricing.mode)==='exact' && Number.isFinite(product.price)){
       schema.offers={'@type':'Offer',url,price:product.price,priceCurrency:'INR',priceSpecification:{'@type':'UnitPriceSpecification',priceCurrency:'INR',price:product.price,unitText:product.priceUnit}};
     }
@@ -50,7 +55,12 @@ export function getSeo(pathname){
   if(path!=='/') crumbs.push([name,path]);
   graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(link)}))});
   if(['/','/about','/contact'].includes(path)){
-    graph.push({'@type':'LocalBusiness','@id':absolute('/#business'),name:company.name,url:origin,telephone:company.structuredPhone,email:company.email,address:company.address.registeredAddress,geo:company.mapCoordinates,taxID:company.gstNumber});
+    graph.push({
+      '@type':'LocalBusiness', '@id':absolute('/#business'), name:company.name,
+      url:origin, telephone:company.structuredPhone, email:company.email,
+      address:{ ...company.address.structuredData, addressLocality:'New Delhi', addressRegion:'Delhi' },
+      geo:company.mapCoordinates, hasMap:company.mapLinks[0].url, taxID:company.gstNumber
+    });
   }
   const robots=(!product && !category && (!pages[path] || ['/404','/quote'].includes(path)))?'noindex,follow':'index,follow';
   return {title:title.replace(/ · $/,''),description,url,robots,image:ogImage,graph:{'@context':'https://schema.org','@graph':graph}};
