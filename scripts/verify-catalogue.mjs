@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Run `node scripts/verify-catalogue.mjs` after `npm run build`.
  * Checks static HTML and local files only. No live submissions or external fetches.
  */
@@ -78,6 +78,18 @@ for (const [id, image] of Object.entries(images)) {
   }
 }
 
+// The homepage curation can change without touching the source catalogue.
+const selection = data('showroom')
+const covers = data('covers')
+for (const section of ['materials','featured','gallery']) {
+  for (const item of selection[section]) {
+    assert(byId.get(item.productId)?.images.includes(item.imageId), section+' invalid image '+item.imageId)
+  }
+}
+for (const category of categories) {
+  const id = covers[category.slug]
+  assert(category.productIds.some(key => byId.get(key).images.includes(id)), 'Invalid cover for '+category.slug)
+}
 const sitemap = new Set([...read('dist/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => decode(m[1])))
 for (const path of routes) {
   const base = 'dist' + (path === '/' ? '' : path)
@@ -163,6 +175,11 @@ for (const p of products) {
   const rows = [...main.matchAll(/<th\b[^>]*>(.*?)<\/th>\s*<td\b[^>]*>(.*?)<\/td>/gs)].map(m => [text(m[1]),text(m[2])])
   assert.deepEqual(rows, Object.entries(p.specs).map(([k,v]) => [clean(k), clean(v)]), path + ' specifications')
   specs += rows.length
+  assert.deepEqual(product.additionalProperty, Object.entries(p.specs).map(([name,value]) => ({
+    '@type':'PropertyValue', name, value
+  })), path + ' structured specifications')
+  if (p.images.includes(placeholder)) assert(!product.image, path + ' example appears as an actual photo')
+  else assert.deepEqual(product.image, p.images.map(id => origin + images[id].full.url), path + ' structured images')
   const anchors = links(main)
   assert(anchors.includes('/contact?product=' + encodeURIComponent(p.id)), path + ' quote link')
   assert(anchors.includes('tel:' + company.structuredPhone.replace(/[^+\d]/g,'')), path + ' call link')
@@ -189,4 +206,3 @@ for (const video of videos) {
 console.log('PASS', site.size, 'routes,', internal, 'internal links,', assets.size, 'local assets')
 console.log(products.length, 'products,', categories.length, 'categories,', specs, 'specifications,', offers, 'exact INR offers')
 console.log('88 brochure mappings, 113 minimum quantities, 6 videos. Source comparison:', captured ? 'passed' : 'skipped (analysis capture unavailable)')
-
