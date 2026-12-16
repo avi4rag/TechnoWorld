@@ -33,6 +33,9 @@ async def audit(base, fast=False, resume=False):
         async def worker():
             context = await browser.new_context(reduced_motion="reduce", device_scale_factor=1)
             page = await context.new_page()
+            # Set the preference on this origin before each navigation. Stacking init
+            # scripts would leave the final value dependent on their execution order.
+            await page.goto(base, wait_until="domcontentloaded", timeout=90000)
             page.on("pageerror", lambda e: errors.append([page.url,"exception",str(e)]))
             page.on("console", lambda msg: errors.append([page.url,"console",msg.text]) if msg.type=="error" else None)
             while not work.empty():
@@ -42,7 +45,7 @@ async def audit(base, fast=False, resume=False):
                 image=folder/((url.strip("/") or "home").replace("/","--")+".jpg")
                 try:
                     await page.set_viewport_size({"width":width,"height":844 if width<768 else 960})
-                    await page.add_init_script("localStorage.setItem('tw-theme', " + json.dumps(theme) + ")")
+                    await page.evaluate("choice => localStorage.setItem('tw-theme', choice)", theme)
                     await page.goto(base+url,wait_until="networkidle",timeout=90000)
                     await page.locator("h1").first.wait_for(timeout=30000)
                     state=await page.evaluate("""async () => {
