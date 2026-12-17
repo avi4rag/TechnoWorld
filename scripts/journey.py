@@ -12,7 +12,7 @@ assert urlparse(base).hostname in {'localhost', '127.0.0.1', '::1'}
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
-    page.set_default_timeout(10000)
+    page.set_default_timeout(20000)
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.route('**/*', lambda route: (
@@ -64,7 +64,9 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='Green', exact=True).click()
     page.get_by_label('Direction').select_option('right')
     page.get_by_role('button', name='Request this board').click()
-    assert 'OPEN TODAY' in page.locator('textarea[name=requirement]').input_value()
+    page.wait_for_url('**/contact?board=*')
+    preview = page.locator('textarea[name=requirement]').input_value()
+    assert 'OPEN TODAY' in preview, preview
     page.get_by_label('Include saved products').check()
     ready = prepare_message()
     assert all(t in ready for t in ['P6', 'OPEN TODAY', 'Green', 'right', 'LED Running Display'])

@@ -72,9 +72,11 @@ function Simulator() {
   const [direction, setDirection] = useState('left');
   const [speed, setSpeed] = useState(12);
   const [paused, setPaused] = useState(true);
+  const [interactive, setInteractive] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
+    setInteractive(true);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setPaused(motion.matches);
     update();
@@ -107,7 +109,7 @@ function Simulator() {
             </div>
             <div className="ex-screen-controls">
               <span>P{pitch} · {color} LEDs</span>
-              <button type="button" onClick={() => setPaused(!paused)}>
+              <button type="button" disabled={!interactive} onClick={() => setPaused(!paused)}>
                 {paused ? <Play size={16} /> : <Pause size={16} />}
                 {paused ? 'Play' : 'Pause'} preview
               </button>
@@ -120,9 +122,9 @@ function Simulator() {
             <Link className="ex-link" to="/category/electronic-display-board">Browse electronic display boards</Link>
           </div>
         </div>
-        <form className="ex-fields ex-controls" onSubmit={requestBoard}>
+        <form className="ex-fields ex-controls" onSubmit={requestBoard} inert={!interactive}>
           <label>Display message
-            <input value={message} onChange={event => setMessage(event.target.value)}
+            <input disabled={!interactive} value={message} onChange={event => setMessage(event.target.value)}
               maxLength="100" required pattern=".*\S.*" />
           </label>
           <fieldset>
