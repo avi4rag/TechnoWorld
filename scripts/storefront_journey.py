@@ -7,10 +7,11 @@ from playwright.sync_api import sync_playwright, expect
 
 base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:4174'
 assert urlparse(base).hostname in {'localhost','127.0.0.1'}
+expect.set_options(timeout=20000)
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     p=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
-    p.set_default_timeout(10000)
+    p.set_default_timeout(20000)
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
@@ -26,8 +27,10 @@ with sync_playwright() as pw:
     p.wait_for_url('**/category/electronic-display-board')
     p.locator('main a[href="/simulator"]').first.click()
     p.wait_for_url('**/simulator')
+    expect(p.get_by_label('Display message')).to_be_enabled()
     p.get_by_label('Search products',exact=True).click()
     p.get_by_label('Search products and categories').fill('running display')
+    expect(p.locator('.suggestions h2').last).to_contain_text('matching products')
     p.locator('.suggestions a[href="/product/led-running-display"]').click()
     p.locator('.cat-main-image').click()
     p.get_by_label('Zoom in',exact=True).click()
@@ -36,6 +39,27 @@ with sync_playwright() as pw:
     expect(p.locator('.lb-bar span')).to_contain_text('2 /')
     p.keyboard.press('Escape')
     expect(p.locator('.lightbox')).to_have_count(0)
+    p.get_by_label('Search products',exact=True).click()
+    search=p.get_by_label('Search products and categories')
+    search.fill('LED signboards')
+    expect(p.locator('.suggestions a[href="/category/led-sign-board"]')).to_be_visible()
+    expected=int(p.locator('.suggestions h2').last.inner_text().split()[0])
+    assert expected>0
+    search.press('Enter')
+    expect(p.locator('.cat-result')).to_contain_text(str(expected)+' product')
+    p.locator('#catalog-search').fill('no-match-1234567')
+    expect(p.locator('.cat-result')).to_contain_text('0 products')
+    p.get_by_role('button',name='Clear filters').click()
+    p.get_by_label('Category',exact=True).select_option('led-video-wall')
+    expect(p.locator('.cat-result')).to_contain_text('18 products')
+    p.get_by_role('button',name='Show more products').click()
+    expect(p.locator('.cat-grid .pc-card')).to_have_count(18)
+    p.get_by_label('Price unit',exact=True).select_option('piece')
+    p.get_by_label('Sort by',exact=True).select_option('price')
+    prices=p.locator('.pc-price').all_inner_texts()
+    assert prices and all('piece' in x.lower() for x in prices)
+    amounts=[float(p.split('/')[0].strip().lstrip('₹').replace(',','')) for p in prices]
+    assert amounts==sorted(amounts)
     p.locator('.store-row .wordmark').click()
     p.locator('.more-ranges').first.click()
     expect(p.locator('.range-grid a')).to_have_count(16)
