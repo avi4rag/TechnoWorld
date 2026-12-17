@@ -65,7 +65,7 @@ export default function App({CatalogView = Catalog, ExperienceView = Experience}
     <a className="skip" href="#main">Skip to content</a>
     <Header count={basket.length}/>
     <main id="main" tabIndex="-1">
-      <Suspense fallback={<p role="status" className="wrap pending">Loading…</p>}>
+      <Suspense key={pathname} fallback={<p role="status" className="wrap pending">Loading…</p>}>
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/categories" element={<CategoryDirectory/>}/>
