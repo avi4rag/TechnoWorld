@@ -116,6 +116,14 @@ for (const path of routes) {
   }
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]
   assert(main && /<h1\b/.test(main), path + ' missing prerendered heading')
+  if (path === '/products' || path.startsWith('/category/')) {
+    const levels = [...main.matchAll(/<h([1-6])\b/g)].map(match => Number(match[1]))
+    assert.deepEqual(levels.slice(0, 3), [1, 2, 3], path + ' page, results and product headings')
+    const photos = [...main.matchAll(/<img\b[^>]*>/gi)].map(match => match[0])
+    assert.match(photos[0], /\bfetchpriority="high"/i, path + ' leading product image priority')
+    assert.match(photos[0], /\bloading="eager"/i, path + ' leading product image loading')
+    assert(photos.slice(1).every(tag => /\bloading="lazy"/i.test(tag)), path + ' deferred product images')
+  }
   for (const [,url] of html.matchAll(/<(?:script|link|img|source)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)) {
     if (url !== canonical) checkAsset(decode(url), path)
   }
@@ -144,7 +152,7 @@ for (const category of categories) {
   const path = '/category/' + category.slug
   assert(site.get('/categories').links.includes(path), path + ' missing from directory')
   const {main} = site.get(path)
-  const count = text(main.match(/<p class="cat-result"[^>]*>([\s\S]*?)<\/p>/)?.[1] || '')
+  const count = text(main.match(/<div class="cat-result">\s*<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1] || '')
   assert.equal(parseInt(count, 10), category.productIds.length, path + ' product count')
   const displayed = new Set(links(main).filter(l => l.startsWith('/product/')).map(l => l.slice(9)))
   assert(displayed.size, path + ' empty category')
