@@ -1,4 +1,4 @@
-import {categoryBySlug, categoryName, productById} from './range'
+import {categoryBySlug, categoryName} from './range'
 
 // Make common variants such as “signboard”, “sign boards” and “P 6” searchable
 // without changing names in the catalogue or joining separate listings.
@@ -13,16 +13,23 @@ function normalize(text) {
 }
 
 const groupTerms = new Map()
+const productRanges = new Map()
 const records = new Map()
 for (const category of categoryBySlug.values()) {
   const range = normalize(category.name+' '+categoryName(category.slug))
   groupTerms.set(category, range)
-  for (const id of category.productIds) {
-    const product = productById.get(id)
+  for (const id of category.productIds) productRanges.set(id, range)
+}
+
+// Build the searchable text only for products in a non-empty query's scope.
+function termsFor(product) {
+  if (!records.has(product.id)) {
+    const range = productRanges.get(product.id) || ''
     const name = normalize(product.name)
     const specs = normalize(Object.values(product.specs).join(' '))
-    records.set(product, {name, range, text:[name, range, specs].join(' ')})
+    records.set(product.id, {name, range, text:[name, range, specs].join(' ')})
   }
+  return records.get(product.id)
 }
 
 export function searchCategories(query) {
@@ -36,7 +43,7 @@ export function searchProducts(scope, query) {
   const words = phrase.split(' ')
   const matches = []
   for (const product of scope) {
-    const {name, range, text} = records.get(product)
+    const {name, range, text} = termsFor(product)
     if (!words.every(w => text.includes(w))) continue
     const rank = name === phrase ? 4 : name.includes(phrase) ? 3 :
       words.every(w => name.includes(w)) ? 2 : range.includes(phrase) ? 1 : 0
