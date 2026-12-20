@@ -70,9 +70,11 @@ with sync_playwright() as pw:
     page.get_by_label('Include saved products').check()
     ready = prepare_message()
     assert all(t in ready for t in ['P6', 'OPEN TODAY', 'Green', 'right', 'LED Running Display'])
-    page.get_by_role('button', name='Switch colour theme').click()
+    page.get_by_role('button', name='Dark mode', exact=True).click()
     selected = page.locator('html').get_attribute('data-theme')
+    assert selected == 'dark'
     page.reload()
+    page.get_by_role('button', name='Light mode', exact=True).wait_for()
     assert selected == page.locator('html').get_attribute('data-theme')
     assert not errors, errors
     browser.close()

@@ -110,12 +110,12 @@ function Browse({category, quick}) {
         <option value="price">Price, low to high</option>
       </Filter>
     </div>
-    <p className="cat-result" role="status">
-      {list.length} {list.length === 1 ? 'product' : 'products'}
+    <div className="cat-result">
+      <h2 aria-live="polite" aria-atomic="true">{list.length} {list.length === 1 ? 'product' : 'products'}</h2>
       {active && !category && <Link to={'/category/' + active.slug}>Open category</Link>}
       {(search || filter || unit || sort !== 'featured') &&
         <button onClick={() => setParams({}, {replace:true})}>Clear filters</button>}
-    </p>
+    </div>
     {list.length > 0
       ? <div className="cat-grid">
           {list.slice(0, count).map(p => <ProductCard key={p.id} product={p} quick={quick}/>)}

@@ -202,7 +202,7 @@ function Appearance() {
     try { localStorage.setItem('tw-theme',theme) } catch {}
     setDark(!dark)
   }
-  return <button aria-label="Switch colour theme" onClick={change}>
+  return <button onClick={change}>
     {dark ? <Sun size={16}/> : <Moon size={16}/>}{dark ? 'Light' : 'Dark'} mode
   </button>
 }

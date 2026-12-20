@@ -76,6 +76,7 @@
 .cat-select svg { right: 12px; }
 .cat-search svg { left: 14px; }
 .cat-result { gap: 16px; min-height: 24px; margin: 18px 0; font-size: .94rem; color: var(--muted); }
+.cat-result h2 { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
 .cat-result button { background: none; border: 0; padding: 0; }
 .cat-grid, .cat-videos {
   display: grid;
