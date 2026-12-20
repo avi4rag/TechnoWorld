@@ -15,8 +15,10 @@ const otherPaths = ['/simulator','/contact','/quote','/about','/how-we-work','/t
 
 export default function App({CatalogView = Catalog, ExperienceView = Experience}) {
   const {pathname, hash} = useLocation()
-  const [basket, setBasket] = useState([])
-  const [restored, setRestored] = useState(false)
+  // Keep the server's empty basket until storage supplies a selection or the
+  // visitor changes it. An untouched page never writes over a saved basket.
+  const [selection, setBasket] = useState()
+  const basket = selection ?? []
   const [notice, notify] = useState('')
   usePageMetadata(pathname)
 
@@ -24,17 +26,16 @@ export default function App({CatalogView = Catalog, ExperienceView = Experience}
     // Existing browsers saved full records. Always resolve IDs against current listings.
     try {
       const saved = JSON.parse(localStorage.getItem('tw-basket'))
-      if (Array.isArray(saved)) {
+      if (Array.isArray(saved) && saved.length) {
         const ids = new Set(saved.map(item => item?.id || item))
         setBasket(Array.from(ids, id => productById.get(id)).filter(Boolean))
       }
     } catch {}
-    setRestored(true)
   }, [])
   useEffect(() => {
-    if (!restored) return
-    try { localStorage.setItem('tw-basket', JSON.stringify(basket.map(p => p.id))) } catch {}
-  }, [basket, restored])
+    if (selection === undefined) return
+    try { localStorage.setItem('tw-basket', JSON.stringify(selection.map(p => p.id))) } catch {}
+  }, [selection])
   useEffect(() => {
     if (!notice) return
     const timer = setTimeout(() => notify(''), 3000)
@@ -56,10 +57,10 @@ export default function App({CatalogView = Catalog, ExperienceView = Experience}
   }, [pathname, hash])
 
   function add(product) {
-    setBasket(list => list.some(p => p.id === product.id) ? list : [...list, product])
+    setBasket((list = []) => list.some(p => p.id === product.id) ? list : [...list, product])
     notify(product.name + ' saved to your quote basket')
   }
-  const remove = id => setBasket(list => list.filter(p => p.id !== id))
+  const remove = id => setBasket((list = []) => list.filter(p => p.id !== id))
 
   return <>
     <a className="skip" href="#main">Skip to content</a>
