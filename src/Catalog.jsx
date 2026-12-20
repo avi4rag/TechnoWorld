@@ -118,7 +118,7 @@ function Browse({category, quick}) {
     </div>
     {list.length > 0
       ? <div className="cat-grid">
-          {list.slice(0, count).map(p => <ProductCard key={p.id} product={p} quick={quick}/>)}
+          {list.slice(0, count).map((p, i) => <ProductCard key={p.id} product={p} quick={quick} eager={i === 0}/>)}
         </div>
       : <p>No matching products. Try a different specification or <Link className="cat-open" to="/contact">ask sales</Link>.</p>}
     {count < list.length &&

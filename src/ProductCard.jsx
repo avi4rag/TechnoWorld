@@ -21,12 +21,13 @@ export function ProductImage({product, imageId, alt, sizes, eager = false}) {
     width={full.width}
     height={full.height}
     loading={eager ? 'eager' : 'lazy'}
+    fetchPriority={eager ? 'high' : undefined}
     decoding="async"
     alt={alt ?? (exampleFor(product) || product).name}
   />
 }
 
-export default function ProductCard({product, quick, imageId}) {
+export default function ProductCard({product, quick, imageId, eager = false}) {
   const url = '/product/' + product.id
   const example = exampleFor(product)
   const preview = imageId || coverFor(product)
@@ -35,7 +36,7 @@ export default function ProductCard({product, quick, imageId}) {
   return <article className="pc-card">
     <div className="pc-media">
       <Link to={url} tabIndex={-1} aria-hidden="true" className={width / height < 0.93 || width / height > 1.5 ? 'pc-fit' : ''}>
-        <ProductImage product={product} imageId={preview} alt=""
+        <ProductImage product={product} imageId={preview} alt="" eager={eager}
           sizes="(max-width: 650px) 45vw, (max-width: 1023px) 30vw, (max-width: 1550px) 22vw, 340px"/>
       </Link>
       {example && <small>Range example</small>}
